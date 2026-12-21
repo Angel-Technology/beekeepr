@@ -73,7 +73,6 @@ const meta = {
     onSubmit: () => {},
     isStartingTrial: false,
     onStartTrial: () => {},
-    onEnterPromoCode: () => {},
     onAppealDecision: () => {},
   },
   argTypes: {
@@ -110,7 +109,6 @@ const meta = {
     onSubmit: { action: 'onSubmit' },
     isStartingTrial: { control: { type: 'boolean' } },
     onStartTrial: { action: 'onStartTrial' },
-    onEnterPromoCode: { action: 'onEnterPromoCode' },
     onAppealDecision: { action: 'onAppealDecision' },
   },
   parameters: {

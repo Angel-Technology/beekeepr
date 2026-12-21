@@ -1,7 +1,4 @@
-import { useState } from 'react';
 import { useRouter } from 'expo-router';
-import { useRedeemPromoCode } from '@features/account/hooks/useRedeemPromoCode';
-import { PromoCodeModal } from '@features/account/presentation/components/PromoCodeModal';
 import { openInAppBrowser } from '@src/lib/browser';
 import { environmentConfig } from '@src/lib/config/environment';
 import { useCriminalCheckForm } from '../../hooks/useCriminalCheckForm';
@@ -37,13 +34,6 @@ export const VerificationFlowScreen = () => {
   const form = useCriminalCheckForm();
   const trial = useTrialPurchase();
 
-  // Promo modal lives on this screen (rather than on the body) so the body
-  // stays storyable without pulling in the RevenueCat-dependent redeem hook.
-  const [showPromoModal, setShowPromoModal] = useState(false);
-  const promoCodeForm = useRedeemPromoCode({
-    onRedeemed: () => setShowPromoModal(false),
-  });
-
   useVerificationGate();
 
   return (
@@ -75,21 +65,7 @@ export const VerificationFlowScreen = () => {
         onStartTrial={() => {
           void trial.startTrial();
         }}
-        onEnterPromoCode={() => setShowPromoModal(true)}
         onAppealDecision={() => openInAppBrowser(environmentConfig.supportURL)}
-      />
-      <PromoCodeModal
-        visible={showPromoModal}
-        code={promoCodeForm.code}
-        error={promoCodeForm.error}
-        isRedeeming={promoCodeForm.isRedeeming}
-        canRedeem={promoCodeForm.canRedeem}
-        onChangeCode={promoCodeForm.setCode}
-        onRedeem={promoCodeForm.redeem}
-        onClose={() => {
-          promoCodeForm.reset();
-          setShowPromoModal(false);
-        }}
       />
     </>
   );

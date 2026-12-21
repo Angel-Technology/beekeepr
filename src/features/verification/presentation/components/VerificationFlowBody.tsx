@@ -52,7 +52,6 @@ type VerificationFlowBodyProps = {
   // loading state while `useRevenueCat().purchase()` is in flight.
   isStartingTrial: boolean;
   onStartTrial: () => void;
-  onEnterPromoCode: () => void;
   // Denied-phase action — wired to a no-op until the appeal flow lands.
   onAppealDecision: () => void;
 };
@@ -92,7 +91,6 @@ export const VerificationFlowBody = ({
   onSubmit,
   isStartingTrial,
   onStartTrial,
-  onEnterPromoCode,
   onAppealDecision,
 }: VerificationFlowBodyProps) => {
   const [isExitOpen, setIsExitOpen] = useState(false);
@@ -175,7 +173,6 @@ export const VerificationFlowBody = ({
             <CongratsSection
               isStartingTrial={isStartingTrial}
               onStartTrial={onStartTrial}
-              onEnterPromoCode={onEnterPromoCode}
             />
           ) : null}
 

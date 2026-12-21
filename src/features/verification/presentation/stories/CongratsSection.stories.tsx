@@ -2,7 +2,7 @@
  * Stories for the celebration body of the verification flow — shown once
  * the user has cleared every prior step (screening, identity, submission)
  * and the backend has flipped them into the `congrats` phase. From here
- * the user either starts the 7-day free trial or enters a promo code.
+ * the user starts the 7-day free trial.
  *
  * See `./CongratsSection.docs.md` for context.
  */
@@ -14,27 +14,22 @@ const componentNotes = `
 # CongratsSection
 
 Body of the \`congrats\` phase. The user has finished all verification
-steps and is choosing how to proceed — start the 7-day free trial or
-redeem a promo code.
+steps and is prompted to start the 7-day free trial.
 
 ## When to use
 
 Render this section when the parent flow's \`phase === 'congrats'\`. The
-"Start 7-day free trial" CTA triggers \`useTrialPurchase\`; the outline
-"Enter promo code" CTA opens the promo code entry surface backed by
-\`useRedeemPromoCode\`.
+"Start 7-day free trial" CTA triggers \`useTrialPurchase\`.
 
 ## States
 
-- \`isStartingTrial === false\` (default) — both CTAs are enabled.
-- \`isStartingTrial === true\` — trial purchase is in flight; the primary
-  button shows the bounce loader and the outline button is disabled to
-  prevent racing the trial mutation with a promo redemption.
+- \`isStartingTrial === false\` (default) — the CTA is enabled.
+- \`isStartingTrial === true\` — trial purchase is in flight; the
+  button shows the bounce loader.
 
 ## Callbacks
 
 - \`onStartTrial\` — kicks off \`useTrialPurchase.startTrial.mutateAsync()\`.
-- \`onEnterPromoCode\` — opens the promo code entry surface.
 `.trim();
 
 const meta = {
@@ -45,12 +40,10 @@ const meta = {
     // Storybook's action addon replaces these at render time via
     // `argTypes.action` below — the stubs satisfy TS.
     onStartTrial: () => {},
-    onEnterPromoCode: () => {},
   },
   argTypes: {
     isStartingTrial: { control: { type: 'boolean' } },
     onStartTrial: { action: 'onStartTrial' },
-    onEnterPromoCode: { action: 'onEnterPromoCode' },
   },
   parameters: {
     notes: componentNotes,
@@ -65,8 +58,8 @@ export const Default: Story = {
     notes: `
 ## Default
 
-Idle congrats state. Both CTAs are enabled — the user can either start
-the 7-day free trial or enter a promo code.
+Idle congrats state. The CTA is enabled — the user can start the
+7-day free trial.
 
 **When this is what you see:** the parent flow's \`phase === 'congrats'\`
 and no trial mutation is in flight.
@@ -81,9 +74,7 @@ export const StartingTrial: Story = {
 ## StartingTrial
 
 The user tapped "Start 7-day free trial" and we're awaiting the trial
-purchase mutation. The primary button shows the bounce loader and the
-outline "Enter promo code" button is disabled to keep the two paths from
-racing.
+purchase mutation. The button shows the bounce loader.
     `.trim(),
   },
 };

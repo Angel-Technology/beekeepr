@@ -2,7 +2,6 @@ import { executeGraphQL } from '@src/lib/graphql/client';
 import {
   CancelAccountDeletionDocument,
   CheckHandleAvailabilityDocument,
-  RedeemPromoCodeDocument,
   PushPlatform,
   RegisterPushTokenDocument,
   RequestAccountDeletionDocument,
@@ -12,8 +11,6 @@ import {
   type CancelAccountDeletionMutationVariables,
   type CheckHandleAvailabilityQuery,
   type CheckHandleAvailabilityQueryVariables,
-  type RedeemPromoCodeMutation,
-  type RedeemPromoCodeMutationVariables,
   type RegisterPushTokenMutation,
   type RegisterPushTokenMutationVariables,
   type RequestAccountDeletionMutation,
@@ -49,15 +46,6 @@ export const accountRepository = {
       CancelAccountDeletionMutationVariables
     >({
       document: CancelAccountDeletionDocument,
-    });
-  },
-  redeemPromoCode(variables: RedeemPromoCodeMutationVariables) {
-    return executeGraphQL<
-      RedeemPromoCodeMutation,
-      RedeemPromoCodeMutationVariables
-    >({
-      document: RedeemPromoCodeDocument,
-      variables,
     });
   },
   checkHandleAvailability(variables: CheckHandleAvailabilityQueryVariables) {
