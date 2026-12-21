@@ -9,7 +9,6 @@ import { TRIAL_LENGTH_LABEL } from '@src/lib/revenuecat/trial';
 type CongratsSectionProps = {
   isStartingTrial: boolean;
   onStartTrial: () => void;
-  onEnterPromoCode: () => void;
 };
 
 const YellowCheckIcon = () => (
@@ -21,7 +20,6 @@ const YellowCheckIcon = () => (
 export const CongratsSection = ({
   isStartingTrial,
   onStartTrial,
-  onEnterPromoCode,
 }: CongratsSectionProps) => {
   const insets = useSafeAreaInsets();
   return (
@@ -74,13 +72,6 @@ export const CongratsSection = ({
           iconRight={<ArrowRight size={24} color="#FFFFFF" strokeWidth={2.2} />}
           loading={isStartingTrial}
           onPress={onStartTrial}
-        />
-        <Button
-          label="Enter promo code"
-          className="self-stretch"
-          variant="outline"
-          disabled={isStartingTrial}
-          onPress={onEnterPromoCode}
         />
       </View>
     </View>

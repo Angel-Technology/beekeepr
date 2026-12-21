@@ -1,6 +1,6 @@
 # CongratsSection
 
-Body of the `congrats` phase. The user has cleared every verification step and is choosing how to proceed — start the 7-day free trial or redeem a promo code.
+Body of the `congrats` phase. The user has cleared every verification step and is prompted to start the 7-day free trial.
 
 ## Anatomy
 
@@ -23,9 +23,6 @@ Body of the `congrats` phase. The user has cleared every verification step and i
 │   ┌──────────────────────────────┐   │
 │   │ Start 7-day free trial    →  │   │
 │   └──────────────────────────────┘   │
-│   ┌──────────────────────────────┐   │
-│   │ Enter promo code             │   │
-│   └──────────────────────────────┘   │
 │                                      │
 └──────────────────────────────────────┘
 ```
@@ -34,20 +31,18 @@ Body of the `congrats` phase. The user has cleared every verification step and i
 
 | Prop | Type | Notes |
 | --- | --- | --- |
-| `isStartingTrial` | `boolean` | Loading state for the trial purchase. When `true`, the primary button shows the bounce loader and the outline "Enter promo code" button is disabled. |
+| `isStartingTrial` | `boolean` | Loading state for the trial purchase. When `true`, the button shows the bounce loader. |
 | `onStartTrial` | `() => void` | Kicks off `useTrialPurchase.startTrial.mutateAsync()`. |
-| `onEnterPromoCode` | `() => void` | Opens the promo code entry surface backed by `useRedeemPromoCode`. |
 
 ## When this renders
 
-The parent flow's `phase === 'congrats'`. The user has finished screening, identity verification, and any post-verification submission, and the backend has flipped them into the celebration state. From here they either start the trial or enter a promo code — both paths lead to an active membership.
+The parent flow's `phase === 'congrats'`. The user has finished screening, identity verification, and any post-verification submission, and the backend has flipped them into the celebration state. From here they start the trial, which leads to an active membership.
 
-## Why the outline button disables during trial
+## No in-app promo codes
 
-`isStartingTrial` disables the outline "Enter promo code" CTA to prevent racing the trial purchase mutation with a promo redemption. Only one path should be in flight at a time.
+There is intentionally no "Enter promo code" CTA. Apple rejected build 1.0 (46) under Guideline 3.1.1 because server-side promo codes unlocked paid functionality outside In-App Purchase. Discounts or free access must go through App Store Connect offer codes / Play Console promo codes instead.
 
 ## Related
 
 - [`VerificationFlowBody`](../components/VerificationFlowBody.tsx) — parent that renders this section when `phase === 'congrats'`.
 - [`useTrialPurchase`](../../hooks/useTrialPurchase.ts) — mutation invoked by `onStartTrial`.
-- [`useRedeemPromoCode`](../../hooks/useRedeemPromoCode.ts) — mutation invoked once the user submits a promo code from the entry surface opened by `onEnterPromoCode`.

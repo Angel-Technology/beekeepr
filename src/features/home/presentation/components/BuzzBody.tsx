@@ -18,7 +18,6 @@ import {
   IconButton,
 } from '@components';
 import { RemoteAvatar, themedColors, useThemedColor } from '@common';
-import { PromoCodeModal } from '@features/account/presentation/components/PromoCodeModal';
 import { appAnimations } from '@src/assets/animations';
 import type { BuzzFlow } from '../../models/buzzFlow.types';
 import { BuzzMembershipFlow } from './BuzzMembershipFlow';
@@ -39,7 +38,6 @@ const AnimatedKeyboardAwareScrollView = Animated.createAnimatedComponent(
 type MembershipProps = ComponentProps<typeof BuzzMembershipFlow>;
 type RenewalProps = ComponentProps<typeof BuzzRenewalFlow>;
 type WelcomeProps = ComponentProps<typeof BuzzWelcomeFlow>;
-type PromoModalProps = ComponentProps<typeof PromoCodeModal>;
 
 type BuzzBodyProps = {
   /**
@@ -61,8 +59,6 @@ type BuzzBodyProps = {
   membershipProps: MembershipProps;
   renewalProps: RenewalProps;
   welcomeProps: WelcomeProps;
-  /** Props for the shared promo-code modal (visible + form + close). */
-  promoModalProps: PromoModalProps;
   /** True while the pull-to-refresh spinner should stay visible. */
   isRefreshing: boolean;
   /** Fires when the user pulls down to refresh. */
@@ -95,8 +91,7 @@ type BuzzBodyProps = {
  * Pure presentation body for the Buzz tab — the post-auth landing
  * screen on the bottom-tab navigation. Renders whichever of the five
  * flow variants the parent hook resolves to, the confetti overlay for
- * new memberships, the shared promo-code modal, the safety-disclaimer
- * modal, and the collapsing `AppHeader`.
+ * new memberships, the safety-disclaimer modal, and the collapsing `AppHeader`.
  *
  * Reads no feature hooks — only theming (`useThemedColor`) and safe-area
  * (`useSafeAreaInsets`) helpers. The connected `BuzzScreen` runs
@@ -113,7 +108,6 @@ export const BuzzBody = ({
   membershipProps,
   renewalProps,
   welcomeProps,
-  promoModalProps,
   isRefreshing,
   onRefresh,
   profileImageUrl,
@@ -227,8 +221,6 @@ export const BuzzBody = ({
           />
         </View>
       ) : null}
-
-      <PromoCodeModal {...promoModalProps} />
 
       <BuzzSafetyDisclaimerModal
         visible={showSafetyDisclaimer}

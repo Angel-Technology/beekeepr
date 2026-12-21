@@ -69,13 +69,11 @@ const membershipProps = {
   reminderLabel: 'In 2 days',
   trialEndLabel: 'March 22, 2026',
   onStartTrial: () => {},
-  onEnterPromoCode: () => {},
 };
 
 const renewalProps = {
   isPurchasing: false,
   onRenew: () => {},
-  onEnterPromoCode: () => {},
 };
 
 const welcomeProps = {
@@ -99,17 +97,6 @@ const welcomeProps = {
   declinePendingId: null,
   cancelPendingId: null,
   unblockPendingId: null,
-};
-
-const promoModalProps = {
-  visible: false,
-  code: '',
-  error: null,
-  isRedeeming: false,
-  canRedeem: false,
-  onChangeCode: () => {},
-  onRedeem: () => {},
-  onClose: () => {},
 };
 
 const componentNotes = `
@@ -160,7 +147,6 @@ const meta = {
     membershipProps,
     renewalProps,
     welcomeProps,
-    promoModalProps,
     // Storybook's action addon replaces these at render time via the
     // `argTypes.action` declarations below — the stubs satisfy TS.
     onGetStarted: () => {},
@@ -246,7 +232,7 @@ export const Membership: Story = {
 ## Membership
 
 Approved but no active subscription. Renders \`BuzzMembershipFlow\`
-(7-day trial pitch, promo code path) plus the confetti overlay —
+(7-day trial pitch) plus the confetti overlay —
 a one-shot celebration when the badge first clears.
     `.trim(),
   },

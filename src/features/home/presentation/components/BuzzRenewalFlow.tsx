@@ -7,7 +7,6 @@ import { appImages } from '@assets/images';
 type BuzzRenewalFlowProps = {
   isPurchasing: boolean;
   onRenew: () => void;
-  onEnterPromoCode: () => void;
 };
 
 /**
@@ -19,7 +18,6 @@ type BuzzRenewalFlowProps = {
 export const BuzzRenewalFlow = ({
   isPurchasing,
   onRenew,
-  onEnterPromoCode,
 }: BuzzRenewalFlowProps) => {
   return (
     <Card className="gap-6">
@@ -51,13 +49,6 @@ export const BuzzRenewalFlow = ({
           iconRight={<ArrowRight color="#FFFFFF" size={24} strokeWidth={2.2} />}
           loading={isPurchasing}
           onPress={onRenew}
-        />
-        <CompactButton
-          label="Enter promo code"
-          className="self-stretch"
-          variant="outline"
-          disabled={isPurchasing}
-          onPress={onEnterPromoCode}
         />
       </View>
     </Card>

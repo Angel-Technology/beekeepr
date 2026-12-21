@@ -44,7 +44,6 @@ export const BuzzScreen = () => {
     membershipProps,
     renewalProps,
     welcomeProps,
-    promoModalProps,
     isRefreshing,
     onRefresh,
   } = useBuzzTab();
@@ -92,7 +91,6 @@ export const BuzzScreen = () => {
       membershipProps={membershipProps}
       renewalProps={renewalProps}
       welcomeProps={welcomeProps}
-      promoModalProps={promoModalProps}
       isRefreshing={isRefreshing}
       onRefresh={onRefresh}
       profileImageUrl={profileImageUrl}
