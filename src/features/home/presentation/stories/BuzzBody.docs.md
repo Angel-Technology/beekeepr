@@ -22,7 +22,6 @@ Pure presentation body for the Buzz tab — the post-auth landing screen on the 
 │                                          │
 ├──────────────────────────────────────────┤
 │  overlays:                               │
-│    PromoCodeModal                        │
 │    BuzzSafetyDisclaimerModal             │
 └──────────────────────────────────────────┘
 ```
@@ -35,10 +34,9 @@ Pure presentation body for the Buzz tab — the post-auth landing screen on the 
 | `ctaLabel` | `string` | Primary CTA copy for the verify / denied flow (`Get Started` / `Resume` / `Start membership` / `Renew membership`). |
 | `onGetStarted` | `() => void` | Primary CTA press for the verify / denied flow. |
 | `onLearnMore` | `() => void \| undefined` | Secondary "Learn more" CTA. Omitted when the primary CTA already points at the learn-more screen. |
-| `membershipProps` | `ComponentProps<BuzzMembershipFlow>` | Trial-pitch flow props (`isPurchasing`, `reminderLabel`, `trialEndLabel`, `onStartTrial`, `onEnterPromoCode`). |
-| `renewalProps` | `ComponentProps<BuzzRenewalFlow>` | Renew-CTA flow props (`isPurchasing`, `onRenew`, `onEnterPromoCode`). |
+| `membershipProps` | `ComponentProps<BuzzMembershipFlow>` | Trial-pitch flow props (`isPurchasing`, `reminderLabel`, `trialEndLabel`, `onStartTrial`). |
+| `renewalProps` | `ComponentProps<BuzzRenewalFlow>` | Renew-CTA flow props (`isPurchasing`, `onRenew`). |
 | `welcomeProps` | `ComponentProps<BuzzWelcomeFlow>` | Connections / invites / blocked lists + row callbacks + tab state + trial countdown. |
-| `promoModalProps` | `ComponentProps<PromoCodeModal>` | Visible flag + form state + close callback for the shared promo modal. |
 | `isRefreshing` | `boolean` | Pull-to-refresh spinner visibility. |
 | `onRefresh` | `() => void` | Fires on pull-down. |
 | `profileImageUrl` | `string \| null` | SvgUri source for the profile icon. Must be pre-filtered by `isRenderableAvatarUrl`. |
@@ -67,9 +65,8 @@ Same reason as `VerificationLearnMoreBody`: the connected screen depends on `use
 
 ## Related
 
-- [`useBuzzTab`](../../hooks/useBuzzTab.ts) — flow derivation, CTA copy + destination, refresh, promo-code + welcome props.
+- [`useBuzzTab`](../../hooks/useBuzzTab.ts) — flow derivation, CTA copy + destination, refresh, welcome props.
 - [`BuzzVerifyFlow`](../components/BuzzVerifyFlow.tsx) / [`BuzzMembershipFlow`](../components/BuzzMembershipFlow.tsx) / [`BuzzRenewalFlow`](../components/BuzzRenewalFlow.tsx) / [`BuzzWelcomeFlow`](../components/BuzzWelcomeFlow.tsx) — the five variant components composed by the body.
 - [`BuzzScreenSkeleton`](../components/BuzzScreenSkeleton.tsx) — pre-flow placeholder.
 - [`BuzzSafetyDisclaimerModal`](../components/BuzzSafetyDisclaimerModal.tsx) — the first-visit welcome modal.
-- [`PromoCodeModal`](../../../account/presentation/components/PromoCodeModal.tsx) — shared promo redemption modal.
 - [`BuzzScreen`](../screens/BuzzScreen.tsx) — the connected wrapper.

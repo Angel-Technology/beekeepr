@@ -1,5 +1,0 @@
-mutation RedeemPromoCode($input: RedeemPromoCodeInput!) {
-  redeemPromoCode(input: $input) {
-    error
-  }
-}

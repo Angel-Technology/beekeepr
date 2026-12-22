@@ -4,7 +4,7 @@
 
 ## What this feature owns
 
-- The user-facing **paywall** that gates verification (Pay fee + Enter promo code stub)
+- The user-facing **paywall** that gates verification (Pay fee)
 - **Step 1 — Identity verification (Persona)** + the in-app **waiting/polling** state for async approval
 - **Step 2 — Criminal record intro** explainer screen
 - The **criminal-check form** that submits the instant criminal check
@@ -43,7 +43,7 @@ src/features/verification/
   hooks/
     useVerificationActions.ts                # TanStack mutations: startPersonaVerification, startCriminalCheck, refreshVerificationStatus
     useVerificationGate.ts                   # shared gate ('subscription' | 'identity-approved') → auto-redirect when preconditions fail
-    useVerificationPaywall.ts                # paywall — Pay fee, Enter promo (stub), auto-skip if isPro
+    useVerificationPaywall.ts                # paywall — Pay fee, auto-skip if isPro
     useVerificationFlow.ts                   # consolidated post-paywall phase machine: kickoff/waiting/timed-out/declined/criminal-intro/criminal-form
     useCriminalCheckForm.ts                  # criminal-check form state — read-only verified fields + editable phone + submit
 
@@ -63,7 +63,7 @@ src/features/verification/
       PrivacyComplianceCard.tsx           # gray FAQ card with bullet list + "More info"
       PrivacyComplianceModal.tsx          # full info modal triggered by "More info"
       ExitScreeningModal.tsx              # "Exit screening?" Cancel / Yes, exit
-      PaymentErrorModal.tsx               # purchase / promo failure dialog (mirrors ExitScreening chrome)
+      PaymentErrorModal.tsx               # purchase failure dialog (mirrors ExitScreening chrome)
       VerificationTrialStepper.tsx        # the "How your trial works" stepper on the paywall
     screens/
       VerificationPaywallScreen.tsx
@@ -137,9 +137,6 @@ While `phase === 'waiting'` the intro hook runs a `useQuery({ queryKey: authQuer
         │           ↳ returns true on entitlement granted → router.replace('/verify-identity/identity')
         │           ↳ returns false on user-cancel → stay silent
         │           ↳ throws on real errors → setPaymentError('Payment failed')
-        └─ "Enter promo code" → handlePromoCode
-              └─ console.warn('promo-code redemption tapped — not yet wired')
-                    ↳ stub for now; promo flow will be wired when offer set is finalised
 ```
 
 The paywall does not call our backend itself. Backend gating happens on the next mutation (`startPersonaInquiry`).
@@ -237,9 +234,9 @@ The exit-confirm modal lives inline in `VerificationFlowScreen` as plain `useSta
 
 Five lines of inline state, no `usePreventRemove`, no race conditions. Trade-off vs. the previous design: hardware back / swipe gestures now exit without confirmation. Acceptable because the screen is sheet-presented (slide-from-bottom) and the chevron-left is prominent in the header.
 
-### 5. Promo code redemption (deferred)
+### 5. No in-app promo codes (App Store Guideline 3.1.1)
 
-The paywall still renders an "Enter promo code" button, but `handlePromoCode` is currently a `console.warn` stub. The real flow (StoreKit `presentCodeRedemptionSheet` on iOS, `Linking.openURL('https://play.google.com/redeem')` on Android) needs to come back when the App Store Connect / Play Console offer set is finalised.
+Apple rejected build 1.0 (46) on 2026-12-18 because the app let users redeem server-side promo codes that unlocked paid functionality outside In-App Purchase. The "Enter promo code" CTA, `PromoCodeModal`, `useRedeemPromoCode`, and the client `RedeemPromoCode` mutation were removed from every purchase surface (congrats, membership, renewal). Do not reintroduce a custom code-entry path. If codes come back, use store-native redemption only: App Store Connect offer codes via RevenueCat's `presentCodeRedemptionSheet` on iOS, Play Console promo codes via `https://play.google.com/redeem` on Android.
 
 ## Cross-feature contracts
 
@@ -281,7 +278,7 @@ The `startPersonaInquiry` mutation lives in **this** feature now (it was previou
 
 The `appUserId` passed to `Purchases.configure({ appUserID: user.id })` MUST equal `users.id` so the backend RevenueCat webhook handler can resolve the user.
 
-The product is a single auto-renewable subscription with a **7-day free trial → $9.95/month** introductory offer (configured in App Store Connect / Play Console; RevenueCat's `offering.monthly` slot exposes it). There is no separate verification fee and no annual plan. Promo redemption is currently a `console.warn` stub.
+The product is a single auto-renewable subscription with a **7-day free trial → $9.95/month** introductory offer (configured in App Store Connect / Play Console; RevenueCat's `offering.monthly` slot exposes it). There is no separate verification fee and no annual plan.
 
 ### Home (post-flow UX)
 
@@ -338,7 +335,7 @@ Verified background-check badges expire after 3 months (`backgroundCheckBadgeExp
 6. **Auto-forward on `Approved`** uses `router.replace`. If the user is on the Persona SDK when their previous Approved status had already been observed (rare), the intro hook would forward through the underlying screen. Today this is fine because Persona is modal — but worth a guard if the SDK presentation ever changes.
 7. **`POLL_TIMEOUT_COUNT = 15` is a magic number** inside the intro hook. Per backend docs Persona settles in 1–10s typically; 15 polls (≈30s at 2s interval) is a reasonable upper bound but should be a named feature constant in `models/` so other layers can reference it.
 8. **`startCriminalCheck` mutation has no `onError` handler.** `useCriminalCheckForm.handleSubmit` catches and Alerts directly, which works, but pushing the Alert into the mutation's `onError` (the way `startPersonaVerification` does) would be more consistent.
-9. **Promo-code redemption is a `console.warn` stub.** Need to wire it back when the App Store Connect / Play Console offer set is finalised. Today the paywall still shows the "Enter promo code" button.
+9. **No promo-code entry in the app.** Removed for App Store Guideline 3.1.1 — see section 5. Store-native offer-code redemption is a possible follow-up.
 10. **`startCriminalCheck` invalidates the auth session on success** so the screen sees the badge update, but the result of the mutation is otherwise dropped — we don't surface badge=Denied differently from badge=Approved on the way out. Both currently route home; the home flow renders `BuzzWelcomeFlow` for ANY non-None badge. If product wants a "we couldn't find any records" flash, this is where it goes.
 
 ## Open questions to resolve next

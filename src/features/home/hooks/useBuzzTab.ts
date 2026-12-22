@@ -1,7 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
-import { useRedeemPromoCode } from '@features/account/hooks/useRedeemPromoCode';
 import {
   authQueryKeys,
   BackgroundCheckBadge,
@@ -134,14 +133,6 @@ export const useBuzzTab = () => {
     }
   }, [queryClient]);
 
-  // Promo-code modal is shared by membership + renewal CTAs. The flow on
-  // success: hook refreshes RC → `isPro` flips → flow derivation drops
-  // from 'membership'/'renewal' to 'welcome' → modal closes. The user
-  // sees the screen transform; no separate "promo applied!" surface.
-  const [showPromoModal, setShowPromoModal] = useState(false);
-  const promoCodeForm = useRedeemPromoCode({
-    onRedeemed: () => setShowPromoModal(false),
-  });
   const badge = user?.backgroundCheckBadge ?? BackgroundCheckBadge.None;
   const isDenied = isVerificationDenied(user);
   const isApproved = badge === BackgroundCheckBadge.Approved;
@@ -223,26 +214,11 @@ export const useBuzzTab = () => {
       onStartTrial: () => {
         void startTrial();
       },
-      onEnterPromoCode: () => setShowPromoModal(true),
     },
     renewalProps: {
       isPurchasing,
       onRenew: () => {
         void startTrial();
-      },
-      onEnterPromoCode: () => setShowPromoModal(true),
-    },
-    promoModalProps: {
-      visible: showPromoModal,
-      code: promoCodeForm.code,
-      error: promoCodeForm.error,
-      isRedeeming: promoCodeForm.isRedeeming,
-      canRedeem: promoCodeForm.canRedeem,
-      onChangeCode: promoCodeForm.setCode,
-      onRedeem: promoCodeForm.redeem,
-      onClose: () => {
-        promoCodeForm.reset();
-        setShowPromoModal(false);
       },
     },
     welcomeProps: {

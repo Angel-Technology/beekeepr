@@ -18,7 +18,6 @@ type BuzzMembershipFlowProps = {
   reminderLabel: string;
   trialEndLabel: string;
   onStartTrial: () => void;
-  onEnterPromoCode: () => void;
 };
 
 const YellowCheckIcon = () => (
@@ -32,7 +31,6 @@ export const BuzzMembershipFlow = ({
   reminderLabel,
   trialEndLabel,
   onStartTrial,
-  onEnterPromoCode,
 }: BuzzMembershipFlowProps) => {
   const { width: windowWidth } = useWindowDimensions();
   // LineBuzz overlays the trophy/headline row — width tracks the screen
@@ -78,12 +76,6 @@ export const BuzzMembershipFlow = ({
           iconRight={<ArrowRight size={24} color="#FFFFFF" strokeWidth={2.2} />}
           loading={isPurchasing}
           onPress={onStartTrial}
-        />
-        <Button
-          label="Enter promo code"
-          variant="outline"
-          disabled={isPurchasing}
-          onPress={onEnterPromoCode}
         />
       </View>
 
@@ -178,12 +170,6 @@ export const BuzzMembershipFlow = ({
             }
             loading={isPurchasing}
             onPress={onStartTrial}
-          />
-          <Button
-            label="Enter promo code"
-            variant="outline"
-            disabled={isPurchasing}
-            onPress={onEnterPromoCode}
           />
         </View>
       </Card>
