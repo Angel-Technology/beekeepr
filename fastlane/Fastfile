@@ -457,7 +457,10 @@ platform :android do
     # disk under metadata_path/<locale>/changelogs/<version_code>.txt. Stage
     # the commit-derived notes into a temp metadata dir so we can pass it.
     version_code = (ENV["ANDROID_VERSION_CODE"] || ENV["GITHUB_RUN_NUMBER"] || "1").to_i
-    metadata_root = File.join(__dir__, ".tmp", "play_metadata", "android")
+    # Absolute path: lane code runs from fastlane/, but supply resolves
+    # relative paths from the repo root, so a relative path points
+    # supply at a folder that doesn't exist.
+    metadata_root = File.expand_path(File.join(__dir__, ".tmp", "play_metadata", "android"))
     changelog_dir = File.join(metadata_root, "en-US", "changelogs")
     FileUtils.mkdir_p(changelog_dir)
     notes = truncated_release_notes.to_s
